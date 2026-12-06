@@ -24,6 +24,7 @@ import com.pancoast.brickpuzzler.ui.screens.FreeBuildScreen
 import com.pancoast.brickpuzzler.ui.screens.HomeScreen
 import com.pancoast.brickpuzzler.ui.screens.ScreenState
 import com.pancoast.brickpuzzler.ui.screens.StudMathScreen
+import com.pancoast.brickpuzzler.util.DeviceUsageTracker
 import com.pancoast.brickpuzzler.util.SoundHapticManager
 import com.pancoast.brickpuzzler.util.SpeechManager
 import com.pancoast.brickpuzzler.util.StarlightManager
@@ -36,6 +37,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        DeviceUsageTracker.initSession(this)
         enableEdgeToEdge()
 
         if (intent.getBooleanExtra("PIN_TO_HOME", false)) {
